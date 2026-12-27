@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/brand/emblem.webp';
+---
+
+<footer class="wrap reveal">
+  <Image src={emblem} alt="" width={64} height={64} />
+  <p class="label">© 2026 The Yantra Project</p>
+  <button type="button" class="bp-toggle label" aria-pressed="false">Instrument mode: off</button>
+  <div class="coords label" aria-hidden="true"></div>
+</footer>
+
+<style>
+  .bp-toggle { background: none; border: 1px solid var(--line); color: var(--muted); padding: 0.4rem 0.9rem; cursor: pointer; border-radius: 2px; }
+  .bp-toggle:hover, .bp-toggle[aria-pressed='true'] { border-color: var(--gold); color: var(--gold); }
+  footer { text-align: center; padding-top: 3rem; padding-bottom: 3rem; }
+  img { width: 64px; height: 64px; animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.6; } }
+  footer { border-top: 1px solid var(--line); margin-top: 5rem; }
+</style>

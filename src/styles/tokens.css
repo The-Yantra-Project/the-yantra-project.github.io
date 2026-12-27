@@ -1,0 +1,13 @@
+:root {
+  --bg: #07070a;
+  --card: #101015;
+  --line: #2a2620;
+  --gold: #e8b04a;
+  --gold-dim: #b88a3e;
+  --text: #ede6d6;
+  --muted: #9a927f;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}

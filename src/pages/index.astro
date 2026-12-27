@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Yantra from '../components/Yantra.astro';
+import Projects from '../components/Projects.astro';
+import Contribute from '../components/Contribute.astro';
+import Sponsor from '../components/Sponsor.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="The Yantra Project"
+  description="Open-source quality-of-life apps with interoperability and a rich feature set, and a testbed for experiments and learning."
+>
+  <Hero />
+  <main>
+    <About />
+    <Yantra />
+    <Projects />
+    <Contribute />
+    <Sponsor />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

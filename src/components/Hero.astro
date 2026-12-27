@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../assets/brand/wordmark.webp';
+---
+
+<header class="hero wrap" id="top">
+  <div class="mark">
+    <Image src={wordmark} alt="The Yantra Project" widths={[480, 768, 1200]} sizes="(min-width: 768px) 720px, 100vw" loading="eager" />
+  </div>
+  <p class="lede">
+    Quality-of-life open-source apps with interoperability and a rich feature set.
+    A testbed for experiments and learning.
+  </p>
+  <p class="rot-line label">Built to be <span class="rot" data-words="useful,interoperable,open,curious">useful</span></p>
+  <p class="cta">
+    <a class="btn" href="#projects">See the projects</a>
+    <a class="btn ghost" href="#about">About the name</a>
+  </p>
+  <a class="scroll label" href="#about" aria-label="Scroll to About"><span></span>scroll</a>
+</header>
+
+<style>
+  .hero { text-align: center; padding-top: 4rem; padding-bottom: 5rem; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
+  .mark { position: relative; width: 100%; max-width: 720px; animation: rise 1.4s ease both; }
+  .mark::before { content: ''; position: absolute; inset: 10% 5%; background: radial-gradient(closest-side, rgb(232 176 74 / 0.22), transparent); animation: breathe 7s ease-in-out infinite; z-index: -1; }
+  .mark img { width: 100%; height: auto; }
+  .lede { max-width: 40rem; margin: 0 auto 1.75rem; font-size: 1.125rem; animation: rise 1.4s 0.35s ease both; }
+  .rot-line { margin: 0 0 1.5rem; font-size: 0.85rem; text-transform: uppercase; animation: rise 1.4s 0.5s ease both; }
+  .rot { color: var(--gold); display: inline-block; min-width: 13ch; text-align: left; transition: opacity 0.4s; }
+  :global(.rot.out) { opacity: 0; }
+  .cta { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin: 0; animation: rise 1.4s 0.6s ease both; }
+  .btn { font: 500 0.75rem var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; padding: 0.75rem 1.5rem; border: 1px solid var(--gold); background: var(--gold); color: var(--bg); border-radius: 2px; transition: box-shadow 0.3s, background 0.3s, color 0.3s; }
+  .btn:hover { box-shadow: 0 0 24px rgb(232 176 74 / 0.45); color: var(--bg); }
+  .btn.ghost { background: transparent; color: var(--gold); }
+  .btn.ghost:hover { background: rgb(232 176 74 / 0.1); color: var(--gold); }
+  .scroll { position: absolute; bottom: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-decoration: none; text-transform: uppercase; }
+  .scroll span { width: 1px; height: 36px; background: linear-gradient(var(--gold), transparent); animation: drip 2.4s ease-in-out infinite; transform-origin: top; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes breathe { 50% { opacity: 0.45; transform: scale(1.06); } }
+  @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+</style>

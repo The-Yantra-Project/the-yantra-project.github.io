@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Section from './Section.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const cards = await Promise.all(
+  projects.map(async (p) => ({ ...p.data, Content: (await render(p)).Content })),
+);
+---
+
+<Section id="projects" title="Projects" n="02">
+  <div class="grid">
+    {cards.map((p, i) => (
+      <article class="reveal glow-card" style={`transition-delay:${i * 0.15}s`}>
+        <p class="label idx">Project {String(p.order).padStart(2, '0')}</p>
+        <h3>{p.name}</h3>
+        <p class="tagline">{p.tagline}</p>
+        <div class="body"><p.Content /></div>
+        <p class="label">{p.platform}{p.license ? ` · ${p.license}` : ''}</p>
+        <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
+        {p.repo && <a href={p.repo}>View on GitHub</a>}
+      </article>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  article { position: relative; padding: 1.75rem; }
+  article::before, article::after { content: ''; position: absolute; width: 14px; height: 14px; border: 1px solid var(--gold); transition: width 0.3s, height 0.3s; }
+  article::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  article::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  article:hover::before, article:hover::after { width: 28px; height: 28px; }
+  .idx { margin: 0 0 0.5rem; }
+  h3 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+  .tagline { color: var(--gold-dim); margin: 0 0 1rem; }
+  .body :global(p) { margin: 0 0 1rem; }
+  .tags { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tags li { font: 400 0.75rem var(--font-mono); border: 1px solid var(--line); border-radius: 2px; padding: 0.15rem 0.5rem; color: var(--muted); }
+</style>
