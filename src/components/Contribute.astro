@@ -1,11 +1,44 @@
 ---
-import Section from './Section.astro';
+const cmds = 'git clone https://github.com/The-Yantra-Project/RaidOS.git\ncd RaidOS\n./gradlew assembleDebug';
 ---
 
-<Section id="contribute" title="Contribute" n="03">
-  <p class="reveal">
-    Contributions are welcome. Open an issue on a project's repository to report a bug or
-    suggest an idea, or write to the group below before starting something large. Each project
-    states its own licence.
-  </p>
-</Section>
+<section id="contribute" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal rounded-3xl p-8 sm:p-12 bg-white/85 dark:bg-obsidian-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-600 dark:text-brass-400 mb-3">03 // Contribute</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">Contribute</h2>
+          <p class="mt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Contributions are welcome. Open an issue on a project's repository to report a bug or suggest an idea, or write to the group below before starting something large. Each project states its own licence.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="https://github.com/The-Yantra-Project" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition-opacity">Browse the repositories</a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-brass-400/60 transition-colors">Write to us</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl bg-zinc-950 text-zinc-100 border border-zinc-800 overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-4 py-3 bg-zinc-900/90 border-b border-zinc-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span class="ml-2 font-mono text-xs text-zinc-400">raidos.sh</span>
+              </div>
+              <button id="copy-clone-btn" type="button" data-copy={cmds} class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre class="p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-zinc-300"><code><span class="text-zinc-500"># Needs JDK 17+ and the Android SDK</span>
+<span class="text-brass-400">$</span> git clone https://github.com/The-Yantra-Project/RaidOS.git
+<span class="text-brass-400">$</span> cd RaidOS
+<span class="text-brass-400">$</span> ./gradlew assembleDebug</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

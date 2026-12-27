@@ -1,34 +1,5 @@
----
-let seed = 7;
-const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const stars = Array.from({ length: 44 }, () => ({
-  x: rand() * 100,
-  y: rand() * 100,
-  s: 1 + rand() * 2,
-  d: rand() * 6,
-  t: 3 + rand() * 4,
-}));
----
-
-<div class="backdrop" aria-hidden="true">
-  <svg class="rings" viewBox="-300 -300 600 600">
-    <g fill="none" stroke="#e8b04a" stroke-width="0.6">
-      <circle r="290" stroke-dasharray="2 7" />
-      <circle r="240" />
-      <circle r="170" stroke-dasharray="1 5" />
-      <path d="M0 -240 L208 120 L-208 120 Z" />
-      <path d="M0 240 L-208 -120 L208 -120 Z" />
-    </g>
-  </svg>
-  {stars.map((s) => (
-    <i style={`left:${s.x}%;top:${s.y}%;width:${s.s}px;height:${s.s}px;animation-delay:${s.d}s;animation-duration:${s.t}s`} />
-  ))}
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+  <div class="absolute inset-0 bg-grid-pattern"></div>
+  <canvas id="backdrop-canvas" class="w-full h-full opacity-70 dark:opacity-80"></canvas>
+  <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[90vw] max-w-[920px] h-[420px] rounded-full bg-brass-400/10 dark:bg-brass-500/10 blur-[120px]"></div>
 </div>
-
-<style>
-  .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .rings { position: absolute; left: 50%; top: 50%; width: max(120vmin, 700px); translate: -50% -50%; opacity: 0.09; animation: spin 240s linear infinite; }
-  i { position: absolute; border-radius: 50%; background: var(--gold); opacity: 0.1; animation: twinkle ease-in-out infinite; }
-  @keyframes spin { to { rotate: 360deg; } }
-  @keyframes twinkle { 50% { opacity: 0.75; } }
-</style>

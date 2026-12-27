@@ -1,20 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import emblem from '../assets/brand/emblem.webp';
+
+const links = [['about', 'About'], ['projects', 'Projects'], ['contribute', 'Contribute'], ['sponsor', 'Support']];
 ---
 
-<footer class="wrap reveal">
-  <Image src={emblem} alt="" width={64} height={64} />
-  <p class="label">© 2026 The Yantra Project</p>
-  <button type="button" class="bp-toggle label" aria-pressed="false">Instrument mode: off</button>
-  <div class="coords label" aria-hidden="true"></div>
-</footer>
+<footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-12 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-obsidian-950/60 backdrop-blur-sm">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <span class="w-9 h-9 flex items-center justify-center">
+        <Image src={emblem} alt="" width={36} height={36} class="logo-adapt w-9 h-9" />
+      </span>
+      <span class="font-display font-semibold text-sm text-zinc-900 dark:text-white">The Yantra Project</span>
+      <span class="text-zinc-400">&middot;</span>
+      <span class="font-mono text-xs text-zinc-500">&copy; 2026</span>
+    </div>
 
-<style>
-  .bp-toggle { background: none; border: 1px solid var(--line); color: var(--muted); padding: 0.4rem 0.9rem; cursor: pointer; border-radius: 2px; }
-  .bp-toggle:hover, .bp-toggle[aria-pressed='true'] { border-color: var(--gold); color: var(--gold); }
-  footer { text-align: center; padding-top: 3rem; padding-bottom: 3rem; }
-  img { width: 64px; height: 64px; animation: breathe 7s ease-in-out infinite; }
-  @keyframes breathe { 50% { opacity: 0.6; } }
-  footer { border-top: 1px solid var(--line); margin-top: 5rem; }
-</style>
+    <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+      {links.map(([id, l]) => <a href={`#${id}`} class="hover:text-zinc-900 dark:hover:text-white transition-colors">{l}</a>)}
+      <a href="https://github.com/The-Yantra-Project" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors">GitHub</a>
+    </div>
+  </div>
+</footer>

@@ -1,7 +1,54 @@
 ---
-import Section from './Section.astro';
+const field = 'w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brass-400/50 focus:border-brass-400 transition-all';
+const lbl = 'block font-mono text-xs uppercase tracking-wider text-zinc-500 mb-1.5';
+const row = 'w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/80 dark:bg-obsidian-900/80 border border-zinc-200 dark:border-zinc-800 hover:border-brass-400/50 text-left transition-colors group';
 ---
 
-<Section id="contact" title="Contact" n="05">
-  <p class="reveal"><a href="mailto:yantra-project@googlegroups.com">yantra-project@googlegroups.com</a> · India</p>
-</Section>
+<section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+  <div class="max-w-4xl mx-auto">
+    <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-600 dark:text-brass-400 mb-3">05 // Contact</p>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Contact</h2>
+        <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Write to the group by email. Based in India.</p>
+
+        <div class="mt-6 space-y-3">
+          <div class={row}>
+            <a href="mailto:yantra-project@googlegroups.com" class="min-w-0">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Email</div>
+              <div class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">yantra-project@googlegroups.com</div>
+            </a>
+            <button id="copy-email-btn" type="button" data-copy="yantra-project@googlegroups.com" class="font-mono text-xs text-brass-600 dark:text-brass-400 hover:underline ml-3">Copy</button>
+          </div>
+
+          <a href="https://github.com/The-Yantra-Project" target="_blank" rel="noopener noreferrer" class={row}>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">GitHub</div>
+              <div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">@The-Yantra-Project</div>
+            </div>
+            <span class="font-mono text-xs text-zinc-400">&nearr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-7">
+        <form id="contact-form" action="mailto:yantra-project@googlegroups.com" method="post" enctype="text/plain" class="p-6 sm:p-7 rounded-2xl bg-white/85 dark:bg-obsidian-900/85 border border-zinc-200/80 dark:border-zinc-800/80 space-y-4 shadow-sm">
+          <div>
+            <label for="contact-name" class={lbl}>Name</label>
+            <input id="contact-name" name="name" type="text" required placeholder="Ada Lovelace" class={field} />
+          </div>
+          <div>
+            <label for="contact-email" class={lbl}>Email</label>
+            <input id="contact-email" name="email" type="email" required placeholder="ada@analytical.engine" class={field} />
+          </div>
+          <div>
+            <label for="contact-message" class={lbl}>Message</label>
+            <textarea id="contact-message" name="message" rows="4" required placeholder="Tell us what you're building or how you'd like to collaborate..." class={`${field} resize-none`}></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl text-sm font-semibold bg-zinc-900 text-white dark:bg-brass-400 dark:text-obsidian-950 hover:opacity-90 transition-all shadow-sm">Open in your email app</button>
+          <p class="font-mono text-[11px] text-zinc-500">This opens your email app with the message filled in. Nothing is sent from this page.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

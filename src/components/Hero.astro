@@ -1,41 +1,95 @@
 ---
 import { Image } from 'astro:assets';
 import wordmark from '../assets/brand/wordmark.webp';
+
+const stats = [
+  ['2', 'Projects'],
+  ['GPL-3.0', 'RaidOS licence'],
+  ['3', 'Platforms'],
+];
 ---
 
-<header class="hero wrap" id="top">
-  <div class="mark">
-    <Image src={wordmark} alt="The Yantra Project" widths={[480, 768, 1200]} sizes="(min-width: 768px) 720px, 100vw" loading="eager" />
-  </div>
-  <p class="lede">
-    Quality-of-life open-source apps with interoperability and a rich feature set.
-    A testbed for experiments and learning.
-  </p>
-  <p class="rot-line label">Built to be <span class="rot" data-words="useful,interoperable,open,curious">useful</span></p>
-  <p class="cta">
-    <a class="btn" href="#projects">See the projects</a>
-    <a class="btn ghost" href="#about">About the name</a>
-  </p>
-  <a class="scroll label" href="#about" aria-label="Scroll to About"><span></span>scroll</a>
-</header>
+<section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-44 lg:pb-36 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brass-500/10 border border-brass-500/25 text-brass-600 dark:text-brass-300 font-mono text-xs tracking-wide mb-6">
+          <span class="w-2 h-2 rounded-full bg-brass-400 animate-pulse"></span>
+          <span class="uppercase">Built to be <span class="rot" data-words="useful,interoperable,open,curious">useful</span></span>
+        </div>
 
-<style>
-  .hero { text-align: center; padding-top: 4rem; padding-bottom: 5rem; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
-  .mark { position: relative; width: 100%; max-width: 720px; animation: rise 1.4s ease both; }
-  .mark::before { content: ''; position: absolute; inset: 10% 5%; background: radial-gradient(closest-side, rgb(232 176 74 / 0.22), transparent); animation: breathe 7s ease-in-out infinite; z-index: -1; }
-  .mark img { width: 100%; height: auto; }
-  .lede { max-width: 40rem; margin: 0 auto 1.75rem; font-size: 1.125rem; animation: rise 1.4s 0.35s ease both; }
-  .rot-line { margin: 0 0 1.5rem; font-size: 0.85rem; text-transform: uppercase; animation: rise 1.4s 0.5s ease both; }
-  .rot { color: var(--gold); display: inline-block; min-width: 13ch; text-align: left; transition: opacity 0.4s; }
-  :global(.rot.out) { opacity: 0; }
-  .cta { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin: 0; animation: rise 1.4s 0.6s ease both; }
-  .btn { font: 500 0.75rem var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; padding: 0.75rem 1.5rem; border: 1px solid var(--gold); background: var(--gold); color: var(--bg); border-radius: 2px; transition: box-shadow 0.3s, background 0.3s, color 0.3s; }
-  .btn:hover { box-shadow: 0 0 24px rgb(232 176 74 / 0.45); color: var(--bg); }
-  .btn.ghost { background: transparent; color: var(--gold); }
-  .btn.ghost:hover { background: rgb(232 176 74 / 0.1); color: var(--gold); }
-  .scroll { position: absolute; bottom: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-decoration: none; text-transform: uppercase; }
-  .scroll span { width: 1px; height: 36px; background: linear-gradient(var(--gold), transparent); animation: drip 2.4s ease-in-out infinite; transform-origin: top; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-  @keyframes breathe { 50% { opacity: 0.45; transform: scale(1.06); } }
-  @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
-</style>
+        <h1 class="mx-auto lg:mx-0 max-w-xl">
+          <Image src={wordmark} alt="The Yantra Project" widths={[480, 768, 1200]} sizes="(min-width: 1024px) 560px, 90vw" loading="eager" class="logo-adapt w-full h-auto" />
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Quality-of-life open-source apps with interoperability and a rich feature set. A testbed for experiments and learning.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-zinc-900 text-white dark:bg-brass-400 dark:text-obsidian-950 hover:bg-zinc-800 dark:hover:bg-brass-300 shadow-lg shadow-brass-500/10 transition-all hover:-translate-y-0.5">
+            <span>See the projects</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+          <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-white/80 dark:bg-obsidian-850/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 hover:border-brass-400/50 transition-all hover:-translate-y-0.5">
+            <span>About the name</span>
+          </a>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+          {stats.map(([v, l]) => (
+            <div>
+              <div class="font-display text-2xl font-bold text-zinc-900 dark:text-white">{v}</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mt-0.5">{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <div id="yantra-stage" class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center select-none cursor-pointer group" title="Click to turn the Yantra geometry">
+          <div class="absolute inset-4 rounded-full bg-linear-to-tr from-brass-500/20 via-amber-300/10 to-transparent blur-2xl animate-pulse-soft"></div>
+
+          <svg id="yantra-svg" class="relative w-full h-full drop-shadow-[0_0_32px_rgba(245,158,11,0.18)] transition-transform duration-700 ease-out" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g class="stroke-zinc-400/50 dark:stroke-zinc-600/70" stroke-width="1.2">
+              <rect x="34" y="34" width="332" height="332" rx="16" stroke-dasharray="6 6" />
+              <rect x="48" y="48" width="304" height="304" rx="12" />
+            </g>
+            <g class="origin-center animate-spin-slow">
+              <circle cx="200" cy="200" r="142" class="stroke-brass-500/40 dark:stroke-brass-400/35" stroke-width="1.5" stroke-dasharray="3 7" />
+              <circle cx="200" cy="58" r="3.5" class="fill-brass-400" />
+              <circle cx="342" cy="200" r="3.5" class="fill-brass-400" />
+              <circle cx="200" cy="342" r="3.5" class="fill-brass-400" />
+              <circle cx="58" cy="200" r="3.5" class="fill-brass-400" />
+            </g>
+            <g class="origin-center animate-spin-reverse-slow">
+              <circle cx="200" cy="200" r="114" class="stroke-zinc-400/60 dark:stroke-zinc-500/50" stroke-width="1.2" />
+              <g class="stroke-brass-500/45 dark:stroke-brass-400/40" stroke-width="1.2">
+                <line x1="200" y1="74" x2="200" y2="96" />
+                <line x1="200" y1="304" x2="200" y2="326" />
+                <line x1="74" y1="200" x2="96" y2="200" />
+                <line x1="304" y1="200" x2="326" y2="200" />
+                <line x1="111" y1="111" x2="126" y2="126" />
+                <line x1="274" y1="274" x2="289" y2="289" />
+                <line x1="289" y1="111" x2="274" y2="126" />
+                <line x1="126" y1="274" x2="111" y2="289" />
+              </g>
+            </g>
+            <g id="yantra-core" class="origin-center transition-transform duration-500 group-hover:scale-105">
+              <polygon points="200,92 294,254 106,254" class="stroke-brass-500 dark:stroke-brass-400 fill-brass-400/5" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="200,308 294,146 106,146" class="stroke-zinc-800 dark:stroke-zinc-200 fill-zinc-500/5" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="200,136 255,232 145,232" class="stroke-brass-500/70 dark:stroke-brass-300/70" stroke-width="1.4" fill="none" />
+              <polygon points="200,264 255,168 145,168" class="stroke-zinc-500/60 dark:stroke-zinc-400/60" stroke-width="1.4" fill="none" />
+            </g>
+            <circle cx="200" cy="200" r="14" class="stroke-brass-400/50 fill-brass-400/15" stroke-width="1.5" />
+            <circle cx="200" cy="200" r="5" class="fill-brass-500 dark:fill-brass-400" />
+          </svg>
+
+          <div class="absolute -bottom-3 px-3 py-1 rounded-full bg-white/90 dark:bg-obsidian-900/90 border border-zinc-200 dark:border-zinc-800 font-mono text-[11px] text-zinc-500 dark:text-zinc-400 shadow-sm">
+            <span class="text-brass-500 dark:text-brass-400">&bull;</span> YANTRA.GEO // INTERACTIVE
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
